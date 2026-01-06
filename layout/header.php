@@ -57,17 +57,13 @@ include 'config/app.php';
     <link rel="stylesheet" href="assets-template/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
     <link rel="stylesheet" href="assets-template/plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
 
+    <!-- jQuery -->
+<script src="assets-template/plugins/jquery/jquery.min.js"></script>
+
 </head>
 
 <body class="hold-transition sidebar-mini layout-fixed">
     <div class="wrapper">
-
-        <!-- Preloader
-        <div class="preloader flex-column justify-content-center align-items-center">
-            <img class="animation__shake"
-                src="assets-template/dist/img/AdminLTELogo.png"
-                alt="AdminLTELogo" height="60" width="60">
-        </div> -->
 
         <!-- Navbar -->
         <nav class="main-header navbar navbar-expand navbar-white navbar-light">
@@ -127,6 +123,18 @@ include 'config/app.php';
                             </a>
                         </li>
                         <li class="nav-item">
+                            <a href="pegawai.php" class="nav-link">
+                                <i class="nav-icon fas fa-users"></i>
+                                <p>Pegawai</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="email.php" class="nav-link">
+                                <i class="nav-icon fas fa-envelope"></i>
+                                <p>Kirim Email</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
                             <a href="crud-modal.php" class="nav-link">
                                 <i class="nav-icon fas fa-user"></i>
                                 <p>Akun</p>
@@ -142,3 +150,90 @@ include 'config/app.php';
                 </nav>
             </div>
         </aside>
+
+
+
+
+
+
+        <!-- 🎨 CUSTOM STYLE SIDEBAR -->
+<style>
+  /* Background Sidebar */
+  .main-sidebar {
+    background: linear-gradient(180deg, #0d1b2a, #1b263b);
+    transition: width 0.3s ease-in-out;
+    overflow-x: hidden;
+  }
+
+  /* Brand Link */
+  .main-sidebar .brand-link {
+    background: #1e3d58;
+    color: #00b4d8 !important;
+    font-weight: bold;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.3s ease-in-out;
+  }
+
+  /* Menu Link */
+  .main-sidebar .nav-link {
+    color: #caf0f8;
+    border-radius: 12px;
+    margin: 5px 8px;
+    padding: 10px;
+    transition: all 0.3s ease-in-out;
+    font-weight: 500;
+  }
+
+  /* Hover efek */
+  .main-sidebar .nav-link:hover {
+    background: #0077b6;
+    color: #fff;
+    transform: translateX(6px);
+    box-shadow: 0 4px 12px rgba(0, 183, 255, 0.4);
+  }
+
+  /* Aktif menu */
+  .main-sidebar .nav-link.active {
+    background: #0096c7 !important;
+    color: #fff;
+    font-weight: bold;
+    box-shadow: 0 0 12px rgba(0, 183, 255, 0.6);
+  }
+
+  /* Ikon */
+  .main-sidebar .nav-icon {
+    color: #00b4d8;
+    margin-right: 8px;
+    transition: transform 0.3s ease, color 0.3s;
+  }
+
+  /* Ikon animasi */
+  .main-sidebar .nav-link:hover .nav-icon {
+    transform: rotate(15deg) scale(1.2);
+    color: #fff;
+  }
+
+  /* COLLAPSE MODE */
+  .main-sidebar.collapsed {
+    width: 70px;
+  }
+  .main-sidebar.collapsed .nav-link p {
+    display: none;
+  }
+  .main-sidebar.collapsed .brand-link span {
+    display: none;
+  }
+</style>
+
+<!-- 🔁 SCRIPT TOGGLE COLLAPSE -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const sidebar = document.querySelector(".main-sidebar");
+    const toggleBtn = document.querySelector("[data-widget='pushmenu']");
+
+    toggleBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      sidebar.classList.toggle("collapsed");
+    });
+ });
+</script>

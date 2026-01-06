@@ -146,4 +146,9 @@ if (isset($_POST['ubah'])) {
   </div>
   <!-- /.content-wrapper -->
 
+  <!-- ===================================================== -->
+<!--                  MODAL TAMBAH AKUN                    -->
+<!-- ===================================================== -->
+<div class="modal fade" id="modaltambah" tabindex="-1" aria-labelledby="labelTambah" aria-hidden="true">
+
   <?php include 'layout/footer.php'; ?>

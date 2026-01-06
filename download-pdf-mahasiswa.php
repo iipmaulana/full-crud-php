@@ -62,6 +62,10 @@ $content .= '
 
 $no = 1;
 foreach ($data_mahasiswa as $mahasiswa) {
+
+    // path absolut untuk Html2Pdf
+    $fotoPath = __DIR__ . '/assets/img/' . $mahasiswa['foto'];
+
     $content .= '
     <tr>
         <td>'.$no++.'</td>
@@ -70,12 +74,21 @@ foreach ($data_mahasiswa as $mahasiswa) {
         <td>'.$mahasiswa['jk'].'</td>
         <td>'.$mahasiswa['telepon'].'</td>
         <td>'.$mahasiswa['email'].'</td>
-        <td>
-            <img src="assets/img/'.$mahasiswa['foto'].'" class="gambar">
+        <td>';
+        
+    // CEK FOTO ADA ATAU TIDAK
+    if (!empty($mahasiswa['foto']) && file_exists($fotoPath)) {
+        $content .= '<img src="'.$fotoPath.'" class="gambar">';
+    } else {
+        $content .= '-';
+    }
+
+    $content .= '
         </td>
     </tr>
     ';
 }
+
 
 $content .= '
 </table>

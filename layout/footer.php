@@ -15,9 +15,9 @@
 <!-- ./wrapper -->
 
 <!-- jQuery -->
-<script src="plugins/jquery/jquery.min.js"></script>
+<script src="assets-template/plugins/jquery/jquery.min.js"></script>
 <!-- jQuery UI 1.11.4 -->
-<script src="plugins/jquery-ui/jquery-ui.min.js"></script>
+<script src="assets-template/plugins/jquery-ui/jquery-ui.min.js"></script>
 <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
 <script>
   $.widget.bridge('uibutton', $.ui.button)
@@ -59,11 +59,45 @@
 <script src="assets-template/plugins/datatables-buttons/js/buttons.html5.min.js"></script>
 <script src="assets-template/plugins/datatables-buttons/js/buttons.print.min.js"></script>
 <script src="assets-template/plugins/datatables-buttons/js/buttons.colVis.min.js"></script>
+<script src="https://cdn.ckeditor.com/4.19.0/full/ckeditor.js"></script>
+
+<script>
+  CKEDITOR.replace('alamat', {
+    filebrowserBrowseUrl: 'assets-template/ckfinder/ckfinder.html',
+    filebrowserUploadUrl: 'assets-template/ckfinder/core/connector/php/connector.php?command=QuickUpload&type=Files',
+    height: '400px'
+  });
+</script>
+
 <script>
   $(function () {
     $('#example2').DataTable();
   });
 </script>
+
+<!-- datatable serverside -->
+<script>
+$(document).ready(function() {
+    $('#serverside').DataTable({
+        processing: true,
+        serverSide: true,
+        ajax: {
+          "url": "mahasiswa-serverside.php?action=table_data",
+          "dataType": "json",
+          "type": "POST"
+        },
+        columns: [
+          {"data": "no"},
+          {"data": "nama"},
+          {"data": "prodi"},
+          {"data": "jk"},
+          {"data": "telepon"},
+          {"data": "aksi"},
+        ]
+    });
+});
+</script>
+
 </body>
 
 </html>

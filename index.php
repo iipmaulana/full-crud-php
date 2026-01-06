@@ -24,9 +24,24 @@ $title = 'Daftar Barang';
 
 include 'layout/header.php';
 
-// ambil data
-$data_barang = select("SELECT * FROM barang");
+if (isset($_POST['filter'])) {
+    $tgl_awal  = strip_tags($_POST['tgl_awal']) . " 00:00:00";
+    $tgl_akhir = strip_tags($_POST['tgl_akhir']) . " 23:59:59";
 
+    $data_barang = select("SELECT * FROM barang WHERE tanggal BETWEEN '$tgl_awal' AND '$tgl_akhir'
+    ORDER BY id_barang DESC");
+} else {
+
+  // jumlah data per halaman
+$jumlahDataPerhalaman = 1;
+$jumlahData     = count(select("SELECT * FROM barang"));
+$jumlahHalaman  = ceil($jumlahData / $jumlahDataPerhalaman);
+$halamanAktif   = (isset($_GET['halaman']) ?  $_GET['halaman'] : 1);
+$awalData       = ($jumlahDataPerhalaman * $halamanAktif) - $jumlahDataPerhalaman;
+
+    $data_barang = select("SELECT * FROM barang ORDER BY id_barang DESC");
+
+}
 ?>
 
 
@@ -118,18 +133,25 @@ $data_barang = select("SELECT * FROM barang");
         </div>
         <!-- /.row -->
        <!-- Main content -->
-    <section class="content">
-      <div class="container-fluid">
         <div class="row">
           <div class="col-12">
             <div class="card">
               <div class="card-header">
-                
+                <div class='container mt-3'>
+              <h1>
+                  <i class="bi bi-list-ul"></i> Data Barang
+              </h1>
               </div>
               <!-- /.card-header -->
               <div class="card-body">
                 <a href="tambah-barang.php" class="btn btn-primary btn-sm mb-1"><i class="fas fa-plus"></i>Tambah</a>
-                <table class="table table-success table-striped">
+
+                <button type="button" class="btn btn-success btn-sm mb-2"
+              data-toggle="modal" data-target="#modalFilter">
+              <i class="fas fa-search"></i> Filter Data
+                </button>
+
+                <table class="table table-striped table-bordered mt-3">
                   <thead>
                     <tr>
                         <th>No</th>
@@ -161,6 +183,37 @@ $data_barang = select("SELECT * FROM barang");
                     <?php endforeach; ?>
                 </tbody>
               </table>
+            <div class="mt-2 justify-content-end d-flex">
+              <nav aria-label="Page navigation example">
+              <ul class="pagination">
+                <?php if ($halamanAktif > 0) : ?>
+              <li class="page-item">
+                <a class="page-link" href="?halaman=<?= $halamanAktif - 0; ?>" aria-label="Previous">
+                  <span aria-hidden="true">&laquo;</span>
+                </a>
+              </li>
+              <?php endif; ?>
+
+                <?php for ($i = 1; $i <= $jumlahHalaman; $i++) : ?>
+                    <?php if ($i == $halamanAktif) : ?>
+                  <li class="page-item active"><a class="page-link" href="?halaman=<?= $i; ?>"><?= $i; ?></a>
+                  </li>
+                <?php else : ?>
+                  <li class="page-item"><a class="page-link" href="?halaman=<?= $i; ?>"><?= $i; ?></a>
+                  </li>
+                <?php endif; ?>
+              <?php endfor; ?>
+
+              <?php if ($halamanAktif < $jumlahHalaman) : ?>
+              <li class="page-item">
+                <a class="page-link" href="?halaman=<?= $halamanAktif + 1 ?>" aria-label="Next">
+                  <span aria-hidden="true">&raquo;</span>
+                </a>
+              </li>
+          <?php endif; ?>
+              
+              </ul>
+            </nav>
                 </div>
               <!-- /.card-body -->
             </div>
@@ -170,6 +223,43 @@ $data_barang = select("SELECT * FROM barang");
     </section>
   </div>
   <!-- /.content-wrapper -->
+
+  <!-- Modal Filter -->
+<div class="modal fade" id="modalFilter" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-success">
+        <h5 class="modal-title">Filter Data</h5>
+        <button type="button" class="close" data-dismiss="modal">
+          <span>&times;</span>
+        </button>
+      </div>
+
+      <form action="" method="post">
+        <div class="modal-body">
+
+          <div class="form-group">
+            <label for="tgl_awal"> Tanggal Awal</label>
+            <input type="date" name="tgl_awal" id="tgl_awal" class="form-control" required>
+          </div>
+
+          <div class="form-group">
+            <label for="tgl_akhir"> Tanggal Akhir</label>
+            <input type="date" name="tgl_akhir" id="tgl_akhir" class="form-control" required>
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+          <button type="submit" name="filter" class="btn btn-success">Filter</button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</div>
+
 
   <?php include 'layout/footer.php'; ?>
   
